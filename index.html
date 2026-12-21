@@ -1287,7 +1287,7 @@ function ladeDruckBilder(){
 
 // Dateiname des PDFs kommt vom Seitentitel, daher kurz umbenennen
 const normalerTitel = document.title;
-const pdfTitel = INHALT.name.replace(/\s+/g, "_") + "_Portfolio";
+const pdfTitel = INHALT.name.replace(/\s+/g, "_") + "_Portfolio" + (sprache === "de" ? "" : "_" + sprache.toUpperCase());
 window.addEventListener("beforeprint", () => { document.title = pdfTitel; ladeDruckBilder(); });
 window.addEventListener("afterprint",  () => { document.title = normalerTitel; });
 
