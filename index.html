@@ -48,6 +48,14 @@
         hinweis: "Patent angemeldet". Erscheint als kleiner Rahmen
         neben der Projektnummer. Zeile löschen = kein Etikett.
 
+     6c) ENGLISCHE FASSUNG (Umschalter DE / EN)
+        Englische Texte stehen jeweils direkt beim deutschen Text
+        im Feld en: { ... }. Nur die Felder eintragen, die sich
+        unterscheiden; fehlt ein Feld, erscheint der deutsche Text.
+        Feste Beschriftungen (Menü, Überschriften, Knöpfe) stehen
+        in OBERFLAECHE unter dem CONTENT-Block.
+        Direkter Link zur englischen Seite: justus-mb.de/?lang=en
+
      7) IMPRESSUM UND DATENSCHUTZ
         Stehen als eigene Seiten "impressum.html" und
         "datenschutz.html" neben dieser Datei, verlinkt in der
@@ -70,6 +78,20 @@ const CONTENT = {
     "Neben der Mechanik entwickle ich Elektronik-Prototypen auf ESP32-Basis inklusive " +
     "eigener Platinen und Firmware. Meine Projekte entstehen mit dem Anspruch, am Ende ein Produkt zu haben, das eine sinnvolle Anwendung im Alltag findet.",
 
+  // ---------- English ----------
+  // Englische Fassung (Umschalter DE / EN). Fehlt hier ein Feld,
+  // zeigt die englische Seite automatisch den deutschen Text.
+  en: {
+    titel: "Mechanical Engineer (B.Eng.)",
+    untertitel: "Design Engineering · Manufacturing",
+    ueberMich:
+      "Mechanical engineer with a dual background: university studies at DHBW alongside " +
+      "hands-on work as a metalworker. This lets me cover the path from CAD model to " +
+      "finished part myself: design, production planning and execution in the workshop.\n\n" +
+      "Beyond mechanics, I develop ESP32-based electronics prototypes including custom " +
+      "PCBs and firmware. My projects aim for a finished product that serves a real purpose in everyday use."
+  },
+
   // ---------- Bild im Kopf / Hero ----------
   // Datei in den Ordner "Bilder/" legen. Fehlt sie, zeigt die Seite
   // automatisch einen neutralen Platzhalter statt eines kaputten Bildes.
@@ -82,6 +104,7 @@ const CONTENT = {
     // z. B. "50% 10%" = mittig, nahe Oberkante. Das Originalfoto bleibt unver\u00e4ndert.
     zoom: 1.6,
     fokus: "50% 8%"
+    ,en: { alt: "Portrait photo of Justus Koch", bildunterschrift: "Justus Koch \u00b7 Design & Workshop" }
   },
 
   // ---------- 3 Profil-Kacheln ----------
@@ -89,14 +112,17 @@ const CONTENT = {
     {
       titel: "Von der Zeichnung zum Teil",
       text: "Praxis als Schlosser plus Ingenieurstudium: Ich konstruiere so, dass es sich auch wirtschaftlich fertigen lässt und fertige vieles selbst."
+      ,en: { titel: "From drawing to part", text: "Hands-on metalworking experience plus an engineering degree: I design parts so they can be manufactured economically, and I make many of them myself." }
     },
     {
       titel: "Mechanik + Elektronik",
       text: "Mechatronische Projekte aus einer Hand: Gehäusekonstruktion, Platinenlayout in KiCad und Firmware in C++ auf ESP32."
+      ,en: { titel: "Mechanics + Electronics", text: "Mechatronic projects from a single source: enclosure design, PCB layout in KiCad and C++ firmware on ESP32." }
     },
     {
       titel: "Dokumentiert & belegbar",
       text: "Saubere technische Dokumentation gehört für mich dazu, von der Stückliste bis zur wissenschaftlichen Ausarbeitung."
+      ,en: { titel: "Documented & verifiable", text: "Clean technical documentation is part of the job for me, from the bill of materials to the academic report." }
     }
   ],
 
@@ -107,12 +133,21 @@ const CONTENT = {
       titel: "Bachelor of Engineering, Maschinenbau",
       ort: "Duale Hochschule Baden-Württemberg (DHBW)",
       text: "Duales Studium mit Schwerpunkt Konstruktion & Entwicklung. Studienarbeiten: Konstruktion und Prototypenbau einer Senkvorrichtung mit Tiefenanschlag (Patentanmeldung); Konstruktion einer Schweißvorrichtung"
+      ,en: {
+        titel: "Bachelor of Engineering, Mechanical Engineering",
+        ort: "Baden-Württemberg Cooperative State University (DHBW)",
+        text: "Dual study programme with a focus on design & development. Student projects: design and prototyping of a countersinking device with depth stop (patent pending); design of a welding fixture"
+      }
     },
     {
       zeitraum: "2022 – 2026",
       titel: "Schlosser",
       ort: "W. Weese GmbH",
       text: "Praxisphase parallel zum Studium und anschließende Tätigkeit. Manuelle Fertigung von Einzelteilen und Baugruppen, Montage, Wartung."
+      ,en: {
+        titel: "Metalworker (Schlosser)",
+        text: "Practical phases alongside the degree programme, followed by employment. Manual manufacturing of individual parts and assemblies, assembly, maintenance."
+      }
     }
   ],
 
@@ -132,6 +167,18 @@ const CONTENT = {
         "Geplante Ausbaustufen: Lasermodul, Plotter mit Stift und Messer, 4. Achse",
       technik: ["Solidworks", "FEM", "Fertigungs- und Montagegerechtes Konstruieren", "Spanende Bearbeitung", "FDM-Druck", "Steuerungssysteme"],
       bilder: ["Bilder/Fraese-3.png", "Bilder/Fraese-1.png", "Bilder/Fraese-2.png"]
+      ,en: {
+        titel: "Desktop CNC Milling Machine",
+        kurz: "Design of a desktop CNC milling machine for machining steel. Status: in design.",
+        lang:
+          "Project status: in design.\n\n" +
+          "Design of a desktop CNC milling machine with a working envelope of 400 x 300 x 250 mm. The frame consists of welded steel sections and plates, with bolted connections between the sub-assemblies. " +
+          "Contact and reference surfaces are finish-machined. The machine is designed for machining steel. " +
+          "The work area is fully enclosed and the electronics are housed in an external cabinet.\n\n" +
+          "Documentation includes requirements specification, BOM, manufacturing drawings, wiring diagram, assembly instructions and maintenance manual.\n" +
+          "Planned upgrades: laser module, plotter with pen and knife, 4th axis",
+        technik: ["SolidWorks", "FEA", "Design for manufacturing and assembly", "Machining", "FDM printing", "Control systems"]
+      }
     },  
     {
       sichtbar: true,
@@ -142,6 +189,14 @@ const CONTENT = {
         "Darunter Spannungsanalysen, Topologieoptimierung, stationäre und transiente Simulationen, Heat Transfer.",
       technik: ["FEM", "CFD"],
       bilder: ["Bilder/cfd-1.png", "Bilder/cfd-2.png"]
+      ,en: {
+        titel: "CAE",
+        kurz: "Structural and flow simulation",
+        lang:
+          "Experience with structural and flow analyses in Simcenter STAR-CCM+, Altair Inspire and several freeware tools.\n" +
+          "Including stress analysis, topology optimisation, steady-state and transient simulations, heat transfer.",
+        technik: ["FEA", "CFD"]
+      }
     },  
     {
       sichtbar: true,
@@ -151,6 +206,13 @@ const CONTENT = {
         "Anpassung an Freiformflächen, Übernehmen von Montagepositionen und Prüfung von Bauteilkollisionen durch digitalisierte Bauteile.",
       technik: ["Reverse Engineering", "Metrologie", "3D Scanner", "CAD Flächen- und Netzbearbeitung", "FDM-Druck"],
       bilder: ["Bilder/scan-1.png", "Bilder/scan-2.png", "Bilder/scan-3.png"]
+      ,en: {
+        titel: "3D Scanning & Reverse Engineering",
+        kurz: "Digitising parts, freeform surfaces, mounting positions, collision checks",
+        lang:
+          "Adapting designs to freeform surfaces, transferring mounting positions and checking for part collisions using digitised components.",
+        technik: ["Reverse engineering", "Metrology", "3D scanner", "CAD surface and mesh editing", "FDM printing"]
+      }
     },
     {
       sichtbar: true,
@@ -162,6 +224,15 @@ const CONTENT = {
         "Das Gehäuse ist konstruiert und im FDM-Verfahren gedruckt und ausgelegt auf die Hitze in Ofennähe.",
       technik: ["ESP32", "C++", "Thermoelemente", "Webinterface + CSV-Logging", "CAD", "FDM-Druck"],
       bilder: ["Bilder/pizzaofen-1.JPG", "Bilder/pizzaofen-2.JPG", "Bilder/pizzaofen-3.JPG", "Bilder/pizzaofen-4.JPEG"]
+      ,en: {
+        titel: "Pizza Oven Temperature Display",
+        kurz: "Live display of the oven chamber temperature, web interface and charts.",
+        lang:
+          "Measurement system for a pizza oven: two thermocouples capture the temperatures, which are shown on an ESP32 touch display. " +
+          "Via Wi-Fi the device provides a web interface; all readings are logged as CSV and can be evaluated graphically.\n\n" +
+          "The enclosure is custom-designed, FDM-printed and built to withstand the heat near the oven.",
+        technik: ["ESP32", "C++", "Thermocouples", "Web interface + CSV logging", "CAD", "FDM printing"]
+      }
     },
     {
       sichtbar: true,
@@ -173,6 +244,15 @@ const CONTENT = {
         "Schrittlängen im einstelligen Mikrometerbereich, Fertigung des Prototyps.\n\n",
       technik: ["CAD-Konstruktion", "Toleranz- und Passungsauslegung", "Fertigungsgerechte Konstruktion", "Fertigungszeichnung"],
       bilder: ["Bilder/stage-1.JPG", "Bilder/stage-2.JPG", "Bilder/stage-3.JPG", "Bilder/stage-4.JPG"]
+      ,en: {
+        titel: "Microstage for Sample Positioning",
+        kurz: "Design and prototyping of a piezo-driven microstage for positioning in microfluidics.",
+        lang:
+          "Design of a microstage for positioning tasks in microfluidics. " +
+          "Two housing halves milled from aluminium, crossed-roller linear guide, piezo linear motor. " +
+          "Step sizes in the single-digit micrometre range; manufacturing of the prototype.\n\n",
+        technik: ["CAD design", "Tolerance and fit design", "Design for manufacturing", "Manufacturing drawings"]
+      }
     },
     {
       sichtbar: false,   // ausgeblendet, bis Bilder obd-1.jpg / obd-2.jpg vorliegen
@@ -186,6 +266,17 @@ const CONTENT = {
         "FDM 3D-Drucker.",
       technik: ["CAD", "3D Scan", "ESP32", "KiCad", "C++", "FDM-Druck"],
       bilder: ["Bilder/obd-1.jpg", "Bilder/obd-2.jpg"]
+      ,en: {
+        titel: "OBD Fault Code Reader for Classic Cars",
+        kurz: "ESP32 with custom PCB for reading the fault memory of a VW Golf 2 (1991).",
+        lang:
+          "In-house development of a diagnostic tool for early VW on-board diagnostics: an ESP32 " +
+          "reads the fault memory of the 1991 Golf 2 (1.8 RP) and shows the fault codes " +
+          "in plain text on a display. Operated via push buttons, powered from the vehicle electrical system.\n\n" +
+          "The PCB is designed in KiCad and manufactured externally; the enclosure is " +
+          "FDM 3D-printed.",
+        technik: ["CAD", "3D scanning", "ESP32", "KiCad", "C++", "FDM printing"]
+      }
     },
     {
       sichtbar: true,
@@ -197,6 +288,15 @@ const CONTENT = {
         "Optik des Fahrzeugs zu verändern.\n\n",
         technik: ["CAD", "3D Scan", "ESP32", "KiCad", "C++", "FDM-Druck"],
         bilder: ["Bilder/tacho-1.jpg"]
+      ,en: {
+        titel: "Multifunction Display in a Classic Car Speedometer",
+        kurz: "Display of speed and ambient data, integrated into the original instrument cluster.",
+        lang:
+          "Retrofit of a digital display into the instrument cluster of a Golf 2: speed " +
+          "and ambient data are captured and shown in the original speedometer without " +
+          "changing the look of the car.\n\n",
+        technik: ["CAD", "3D scanning", "ESP32", "KiCad", "C++", "FDM printing"]
+      }
     },
     {
       sichtbar: true,
@@ -208,6 +308,15 @@ const CONTENT = {
         "WIG-geschweißter Stahlrahmen mit Blechblenden und Holzschubladen. Zunderoberfläche unbearbeitet und klar lackiert.",
       technik: ["Planung / Aufmaß", "Möbelbau", "Montage", "WIG-Schweißen"],
       bilder: ["Bilder/kueche-1.jpeg", "Bilder/kueche-2.png"]
+      ,en: {
+        titel: "Kitchen",
+        kurz: "Kitchen designed and built.",
+        lang:
+          "Design and self-build of a kitchen: site survey, design of the carcasses, " +
+          "manufacturing and installation.\n" +
+          "TIG-welded steel frame with sheet-metal panels and wooden drawers. Mill-scale surface left untreated and clear-coated.",
+        technik: ["Planning / site survey", "Furniture making", "Assembly", "TIG welding"]
+      }
     },
     {
       sichtbar: true,
@@ -223,6 +332,19 @@ const CONTENT = {
         "Blech Briefkasten",
       technik: ["Metallbearbeitung", "Manuelle Zerspanung", "Montage"],
       bilder: ["Bilder/schlosser-1.jpeg", "Bilder/schlosser-2.jpg", "Bilder/schlosser-3.jpeg", "Bilder/schlosser-4.JPG", "Bilder/schlosser-5.JPG"]
+      ,en: {
+        titel: "Metalwork",
+        kurz: "Various metalwork projects from my training and my own workshop.",
+        lang:
+          "A selection of metalwork projects from my work as a metalworker and my own " +
+          "workshop.\n\n" +
+          "Gate with forged rivets \n" +
+          "Window grilles \n" +
+          "Sheet-metal cabinet \n" +
+          "Corten steel staircase with handrail \n" +
+          "Sheet-metal letterbox",
+        technik: ["Metalworking", "Manual machining", "Assembly"]
+      }
     },
     {
       sichtbar: true,
@@ -231,6 +353,11 @@ const CONTENT = {
       lang: "",
       technik: ["Leder / Textilien"],
       bilder: ["Bilder/naehen-1.jpg", "Bilder/naehen-2.jpg"]
+      ,en: {
+        titel: "Sewing and Saddlery",
+        kurz: "Craftwork with leather and technical textiles.",
+        technik: ["Leather / textiles"]
+      }
     }
   ],
 
@@ -239,34 +366,34 @@ const CONTENT = {
     {
       bereich: "CAD",
       eintraege: [
-        { name: "Siemens NX", niveau: "Erfahrung aus dem Studium" },
-        { name: "SolidWorks", niveau: "Private Anwendung" },
-        { name: "Fusion 360 · Inventor · FreeCAD", niveau: "Anwendungserfahrung" }
+        { name: "Siemens NX", niveau: "Erfahrung aus dem Studium", en: { niveau: "Experience from university" } },
+        { name: "SolidWorks", niveau: "Private Anwendung", en: { niveau: "Personal use" } },
+        { name: "Fusion 360 · Inventor · FreeCAD", niveau: "Anwendungserfahrung", en: { niveau: "Working experience" } }
       ]
     },
     {
       bereich: "CAE / Simulation",
       eintraege: [
-        { name: "Simcenter STAR-CCM+", niveau: "Grundkenntnisse Fluidsimulation" },
-        { name: "Altair HyperMesh", niveau: "Grundkenntnisse Struktursimulation" },
-        { name: "Z88", niveau: "FEM-Grundlagen" }
+        { name: "Simcenter STAR-CCM+", niveau: "Grundkenntnisse Fluidsimulation", en: { niveau: "Basic knowledge, fluid simulation" } },
+        { name: "Altair HyperMesh", niveau: "Grundkenntnisse Struktursimulation", en: { niveau: "Basic knowledge, structural simulation" } },
+        { name: "Z88", niveau: "FEM-Grundlagen", en: { niveau: "FEA fundamentals" } }
       ]
     },
     {
-      bereich: "Fertigung",
+      bereich: "Fertigung", en: { bereich: "Manufacturing" },
       eintraege: [
-        { name: "Metallbearbeitung", niveau: "WIG/MAG Schweißen, Umformen, Schmieden, Konstruieren" },
-        { name: "Manuelle Zerspanung", niveau: "Drehen, Fräsen, Bohren" },
-        { name: "CNC Zerspanung", niveau: "Fräsen" },
-        { name: "Additive Fertigung (FDM)", niveau: "Konstruktion druckgerecht + eigener Drucker" }
+        { name: "Metallbearbeitung", niveau: "WIG/MAG Schweißen, Umformen, Schmieden, Konstruieren", en: { name: "Metalworking", niveau: "TIG/MAG welding, forming, forging, design" } },
+        { name: "Manuelle Zerspanung", niveau: "Drehen, Fräsen, Bohren", en: { name: "Manual machining", niveau: "Turning, milling, drilling" } },
+        { name: "CNC Zerspanung", niveau: "Fräsen", en: { name: "CNC machining", niveau: "Milling" } },
+        { name: "Additive Fertigung (FDM)", niveau: "Konstruktion druckgerecht + eigener Drucker", en: { name: "Additive manufacturing (FDM)", niveau: "Design for printing + own printer" } }
       ]
     },
     {
-      bereich: "Elektronik & Software",
+      bereich: "Elektronik & Software", en: { bereich: "Electronics & Software" },
       eintraege: [
-        { name: "ESP32 / C++ (Arduino)", niveau: "Mehrere private Projekte" },
-        { name: "KiCad", niveau: "Eigene Platinen bis zur Fertigung" },
-        { name: "Python", niveau: "Datenauswertung und Skripte" }
+        { name: "ESP32 / C++ (Arduino)", niveau: "Mehrere private Projekte", en: { niveau: "Several personal projects" } },
+        { name: "KiCad", niveau: "Eigene Platinen bis zur Fertigung", en: { niveau: "Own PCBs through to production" } },
+        { name: "Python", niveau: "Datenauswertung und Skripte", en: { niveau: "Data analysis and scripting" } }
       ]
     }
   ],
@@ -278,10 +405,56 @@ const CONTENT = {
     ort: "Raum Heidelberg",
     // Erscheint im Ausdruck / PDF in der Fußzeile als Verweis auf die Online-Version
     webseite: "justus-mb.de",
+    en: {
+      text: "Seeking a new team member in design engineering or product development? I look forward to hearing from you.",
+      ort: "Heidelberg area"
+    },
     links: [
       // { label: "LinkedIn", url: "https://www.linkedin.com/in/justus-koch-8ba8a9247/" },
       // { label: "GitHub",   url: "https://..." }
     ]
+  }
+};
+
+// ---------- Feste Beschriftungen der Seite (deutsch / englisch) ----------
+const OBERFLAECHE = {
+  de: {
+    seitenTitel: "Portfolio",
+    beschreibung: "Portfolio von Justus Koch, Maschinenbauingenieur (B.Eng.): Konstruktion, Fertigung und Elektronik-Prototyping.",
+    zumInhalt: "Zum Inhalt springen",
+    menuOeffnen: "Menü öffnen", menuSchliessen: "Menü schließen",
+    navProfil: "Profil", navWerdegang: "Werdegang", navProjekte: "Projekte",
+    navKompetenzen: "Kompetenzen", navKontakt: "Kontakt",
+    projekteAnsehen: "Projekte ansehen", alsPdf: "Als PDF speichern", wirdVorbereitet: "Wird vorbereitet …",
+    sfName: "Name", sfFach: "Fachrichtung", sfFachWert: "Maschinenbau", sfBlatt: "Blatt", sfStand: "Stand",
+    werdegangTitel: "Studium & Praxis, parallel",
+    projekteTitel: "Ausgewählte Projekte",
+    kompetenzenTitel: "Werkzeuge & Fähigkeiten",
+    impressum: "Impressum", datenschutz: "Datenschutz",
+    bildFolgt: "Bild folgt", detailsOeffnen: "Details öffnen →", projektblatt: "Projektblatt",
+    schliessen: "Schließen", vollbildOeffnen: "Bild im Vollbild öffnen", vollbildSchliessen: "Vollbild schließen",
+    bildVorher: "Vorheriges Bild", bildNaechstes: "Nächstes Bild", bildVollbild: "Bild im Vollbild",
+    onlineVersion: "Online-Version", stand: "Stand",
+    sprachwahl: "Sprache"
+  },
+  en: {
+    seitenTitel: "Portfolio",
+    beschreibung: "Portfolio of Justus Koch, mechanical engineer (B.Eng.): design engineering, manufacturing and electronics prototyping.",
+    zumInhalt: "Skip to content",
+    menuOeffnen: "Open menu", menuSchliessen: "Close menu",
+    navProfil: "Profile", navWerdegang: "Career", navProjekte: "Projects",
+    navKompetenzen: "Skills", navKontakt: "Contact",
+    projekteAnsehen: "View projects", alsPdf: "Save as PDF", wirdVorbereitet: "Preparing …",
+    sfName: "Name", sfFach: "Discipline", sfFachWert: "Mechanical Eng.", sfBlatt: "Sheet", sfStand: "Date",
+    werdegangTitel: "Studies & practice, in parallel",
+    projekteTitel: "Selected projects",
+    kompetenzenTitel: "Tools & skills",
+    impressum: "Legal notice (DE)", datenschutz: "Privacy policy (DE)",
+    bildFolgt: "Image to follow", detailsOeffnen: "View details →", projektblatt: "Project sheet",
+    schliessen: "Close", vollbildOeffnen: "Open image full screen", vollbildSchliessen: "Close full screen",
+    bildVorher: "Previous image", bildNaechstes: "Next image", bildVollbild: "Full-screen image",
+    onlineVersion: "Online version", stand: "As of",
+    sprachwahl: "Language"
   }
 };
 </script>
@@ -367,6 +540,17 @@ header.nav .wrap{display:flex;align-items:center;justify-content:space-between;g
 nav ul{display:flex;gap:22px;list-style:none}
 nav a{font-family:var(--font-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;color:var(--grau);white-space:nowrap}
 nav a:hover{color:var(--blau)}
+/* Sprachumschalter DE / EN */
+header.nav nav{order:1;margin-left:auto}
+.nav-marke{order:0}
+.sprache{order:2;display:flex;align-items:center;gap:4px;flex-shrink:0;
+  font-family:var(--font-mono);font-size:12px;letter-spacing:.08em;color:var(--linie)}
+.sprache a{color:var(--grau);text-decoration:none;padding:6px 3px}
+.sprache a:hover{color:var(--blau)}
+.sprache a.aktiv{color:var(--blau);box-shadow:inset 0 -1px 0 var(--blau)}
+.sprache a:focus-visible{outline:2px solid var(--blau);outline-offset:2px}
+.nav-toggle{order:3}
+@media(min-width:761px){.sprache{margin-left:6px;padding-left:16px;border-left:1px solid var(--linie)}}
 /* Aktiver Abschnitt: blau + Unterstrich wie eine Maßlinie */
 nav a.aktiv{color:var(--blau);box-shadow:inset 0 -1px 0 var(--blau)}
 /* Menü-Knopf (nur mobil) */
@@ -385,6 +569,7 @@ nav a.aktiv{color:var(--blau);box-shadow:inset 0 -1px 0 var(--blau)}
 @media(max-width:760px){
   .nav-aktuell{display:inline}
   .nav-toggle{display:block}
+  .sprache{margin-left:auto}
   header.nav nav{
     position:absolute;left:0;right:0;top:100%;
     background:var(--papier);border-bottom:1px solid var(--linie);
@@ -738,7 +923,7 @@ body{overflow-wrap:break-word}         /* lange Wörter brechen statt Überbreit
 </head>
 <body>
 
-<a class="skip-to-content" href="#projekte" style="position:absolute;left:-9999px">Zum Inhalt springen</a>
+<a class="skip-to-content" href="#projekte" style="position:absolute;left:-9999px" data-t="zumInhalt">Zum Inhalt springen</a>
 
 <header class="nav">
   <div class="wrap">
@@ -746,15 +931,18 @@ body{overflow-wrap:break-word}         /* lange Wörter brechen statt Überbreit
       <a class="nav-name" href="#top" id="navName"></a>
       <span class="nav-aktuell" id="navAktuell" aria-hidden="true"></span>
     </div>
+    <div class="sprache" id="sprache" role="group" aria-label="Sprache / Language">
+      <a href="?lang=de" data-lang="de" hreflang="de" lang="de">DE</a><span aria-hidden="true">/</span><a href="?lang=en" data-lang="en" hreflang="en" lang="en">EN</a>
+    </div>
     <button class="nav-toggle" id="navToggle" type="button"
             aria-expanded="false" aria-controls="hauptnav" aria-label="Menü öffnen"><span></span></button>
     <nav aria-label="Hauptnavigation" id="hauptnav">
       <ul>
-        <li><a href="#profil">Profil</a></li>
-        <li><a href="#werdegang">Werdegang</a></li>
-        <li><a href="#projekte">Projekte</a></li>
-        <li><a href="#kompetenzen">Kompetenzen</a></li>
-        <li><a href="#kontakt">Kontakt</a></li>
+        <li><a href="#profil" data-t="navProfil">Profil</a></li>
+        <li><a href="#werdegang" data-t="navWerdegang">Werdegang</a></li>
+        <li><a href="#projekte" data-t="navProjekte">Projekte</a></li>
+        <li><a href="#kompetenzen" data-t="navKompetenzen">Kompetenzen</a></li>
+        <li><a href="#kontakt" data-t="navKontakt">Kontakt</a></li>
       </ul>
     </nav>
   </div>
@@ -772,8 +960,8 @@ body{overflow-wrap:break-word}         /* lange Wörter brechen statt Überbreit
             <div class="rolle" id="heroRolle"></div>
             <p id="heroText"></p>
             <div class="cta-zeile">
-              <a class="cta" href="#projekte">Projekte ansehen</a>
-              <button class="cta cta-zweit" type="button" id="druckKnopf">Als PDF speichern</button>
+              <a class="cta" href="#projekte" data-t="projekteAnsehen">Projekte ansehen</a>
+              <button class="cta cta-zweit" type="button" id="druckKnopf" data-t="alsPdf">Als PDF speichern</button>
             </div>
           </div>
           <figure class="hero-bild">
@@ -782,10 +970,10 @@ body{overflow-wrap:break-word}         /* lange Wörter brechen statt Überbreit
           </figure>
         </div>
         <div class="schriftfeld" aria-hidden="true">
-          <div><span class="lbl">Name</span><span id="sfName"></span></div>
-          <div><span class="lbl">Fachrichtung</span>Maschinenbau</div>
-          <div><span class="lbl">Blatt</span>1 / 1</div>
-          <div><span class="lbl">Stand</span><span id="sfDatum"></span></div>
+          <div><span class="lbl" data-t="sfName">Name</span><span id="sfName"></span></div>
+          <div><span class="lbl" data-t="sfFach">Fachrichtung</span><span data-t="sfFachWert">Maschinenbau</span></div>
+          <div><span class="lbl" data-t="sfBlatt">Blatt</span>1 / 1</div>
+          <div><span class="lbl" data-t="sfStand">Stand</span><span id="sfDatum"></span></div>
         </div>
       </div>
     </div>
@@ -801,8 +989,8 @@ body{overflow-wrap:break-word}         /* lange Wörter brechen statt Überbreit
   <!-- Werdegang -->
   <section id="werdegang">
     <div class="wrap">
-      <div class="eyebrow">Werdegang</div>
-      <h2>Studium &amp; Praxis — parallel</h2>
+      <div class="eyebrow" data-t="navWerdegang">Werdegang</div>
+      <h2 data-t="werdegangTitel">Studium &amp; Praxis, parallel</h2>
       <div class="werdegang" id="werdegangListe"></div>
     </div>
   </section>
@@ -810,8 +998,8 @@ body{overflow-wrap:break-word}         /* lange Wörter brechen statt Überbreit
   <!-- Projekte -->
   <section id="projekte">
     <div class="wrap">
-      <div class="eyebrow">Projekte</div>
-      <h2>Ausgewählte Projekte</h2>
+      <div class="eyebrow" data-t="navProjekte">Projekte</div>
+      <h2 data-t="projekteTitel">Ausgewählte Projekte</h2>
       <div class="projekte-grid" id="projekteGrid"></div>
       <!-- Nur im Ausdruck sichtbar: alle Projekte mit Langtext und Bild -->
       <div class="druck-projekte" id="druckProjekte"></div>
@@ -821,8 +1009,8 @@ body{overflow-wrap:break-word}         /* lange Wörter brechen statt Überbreit
   <!-- Kompetenzen -->
   <section id="kompetenzen">
     <div class="wrap">
-      <div class="eyebrow">Kompetenzen</div>
-      <h2>Werkzeuge &amp; Fähigkeiten</h2>
+      <div class="eyebrow" data-t="navKompetenzen">Kompetenzen</div>
+      <h2 data-t="kompetenzenTitel">Werkzeuge &amp; Fähigkeiten</h2>
       <div class="komp-grid" id="kompGrid"></div>
     </div>
   </section>
@@ -830,7 +1018,7 @@ body{overflow-wrap:break-word}         /* lange Wörter brechen statt Überbreit
   <!-- Kontakt -->
   <section id="kontakt">
     <div class="wrap">
-      <div class="eyebrow">Kontakt</div>
+      <div class="eyebrow" data-t="navKontakt">Kontakt</div>
       <div class="kontakt-box">
         <p id="kontaktText"></p>
         <div class="email" id="kontaktEmail"></div>
@@ -846,8 +1034,8 @@ body{overflow-wrap:break-word}         /* lange Wörter brechen statt Überbreit
     <span class="mono" id="footerZeile"></span>
     <span class="mono nur-druck" id="druckFusszeile"></span>
     <span class="footer-recht">
-      <a href="impressum.html">Impressum</a>
-      <a href="datenschutz.html">Datenschutz</a>
+      <a href="impressum.html" data-t="impressum">Impressum</a>
+      <a href="datenschutz.html" data-t="datenschutz">Datenschutz</a>
     </span>
   </div>
 </footer>
@@ -857,21 +1045,21 @@ body{overflow-wrap:break-word}         /* lange Wörter brechen statt Überbreit
   <div class="modal">
     <div class="modal-kopf">
       <span class="mono" id="modalNr"></span>
-      <button class="modal-close" type="button" aria-label="Schließen" onclick="schliesseModal()">×</button>
+      <button class="modal-close" type="button" aria-label="Schließen" data-t-aria="schliessen" onclick="schliesseModal()">×</button>
     </div>
     <div class="modal-body" id="modalBody"></div>
   </div>
 </div>
 
 <!-- Vollbild-Ansicht für Projektbilder -->
-<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Bild im Vollbild">
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Bild im Vollbild" data-t-aria="bildVollbild">
   <div class="lb-kopf">
     <span id="lbZaehler"></span>
-    <button class="lb-btn lb-close" type="button" aria-label="Vollbild schließen" onclick="schliesseLightbox()">×</button>
+    <button class="lb-btn lb-close" type="button" aria-label="Vollbild schließen" data-t-aria="vollbildSchliessen" onclick="schliesseLightbox()">×</button>
   </div>
   <div class="lb-buehne" id="lbBuehne"></div>
-  <button class="lb-btn lb-nav prev" type="button" aria-label="Vorheriges Bild" onclick="galWechsel(-1)">‹</button>
-  <button class="lb-btn lb-nav next" type="button" aria-label="Nächstes Bild" onclick="galWechsel(1)">›</button>
+  <button class="lb-btn lb-nav prev" type="button" aria-label="Vorheriges Bild" data-t-aria="bildVorher" onclick="galWechsel(-1)">‹</button>
+  <button class="lb-btn lb-nav next" type="button" aria-label="Nächstes Bild" data-t-aria="bildNaechstes" onclick="galWechsel(1)">›</button>
 </div>
 
 <script>
@@ -879,6 +1067,67 @@ body{overflow-wrap:break-word}         /* lange Wörter brechen statt Überbreit
    RENDER-LOGIK — muss nicht bearbeitet werden.
    Liest CONTENT und baut die Seite auf.
    ============================================================ */
+
+// ---- Sprache ----
+// Reihenfolge: ?lang=xx in der Adresse > zuletzt gewählte Sprache > Deutsch
+const SPRACHEN = ["de", "en"];
+const SPEICHER_SCHLUESSEL = "portfolio-sprache";
+const sprache = (() => {
+  const ausAdresse = new URLSearchParams(location.search).get("lang");
+  if (SPRACHEN.includes(ausAdresse)){
+    try { localStorage.setItem(SPEICHER_SCHLUESSEL, ausAdresse); } catch (_) {}
+    return ausAdresse;
+  }
+  try {
+    const gespeichert = localStorage.getItem(SPEICHER_SCHLUESSEL);
+    if (SPRACHEN.includes(gespeichert)) return gespeichert;
+  } catch (_) {}
+  return "de";
+})();
+const T = OBERFLAECHE[sprache];
+const DATUMSFORMAT = sprache === "en" ? "en-GB" : "de-DE";
+document.documentElement.lang = sprache;
+
+// CONTENT in die gewählte Sprache bringen: hat ein Eintrag ein Feld
+// en: { ... }, ersetzen dessen Felder die deutschen. Rest bleibt deutsch.
+function lokalisiere(wert){
+  if (Array.isArray(wert)) return wert.map(lokalisiere);
+  if (wert && typeof wert === "object"){
+    const basis = (sprache !== "de" && wert[sprache]) ? { ...wert, ...wert[sprache] } : wert;
+    const ergebnis = {};
+    for (const [k, v] of Object.entries(basis)){
+      if (!SPRACHEN.includes(k)) ergebnis[k] = lokalisiere(v);
+    }
+    return ergebnis;
+  }
+  return wert;
+}
+const INHALT = lokalisiere(CONTENT);
+
+// Feste Beschriftungen im HTML setzen (data-t = Text, data-t-aria = Vorlesetext)
+document.querySelectorAll("[data-t]").forEach(el => { if (T[el.dataset.t]) el.textContent = T[el.dataset.t]; });
+document.querySelectorAll("[data-t-aria]").forEach(el => { if (T[el.dataset.tAria]) el.setAttribute("aria-label", T[el.dataset.tAria]); });
+document.querySelector('meta[name="description"]').setAttribute("content", T.beschreibung);
+document.getElementById("navToggle").setAttribute("aria-label", T.menuOeffnen);
+document.getElementById("sprache").setAttribute("aria-label", T.sprachwahl);
+
+// Umschalter: aktive Sprache markieren; beim Wechsel Scrollposition mitnehmen
+document.querySelectorAll("#sprache a").forEach(a => {
+  const aktiv = a.dataset.lang === sprache;
+  a.classList.toggle("aktiv", aktiv);
+  if (aktiv) a.setAttribute("aria-current", "true");
+  a.addEventListener("click", () => {
+    try {
+      localStorage.setItem(SPEICHER_SCHLUESSEL, a.dataset.lang);
+      // Abschnitt + Abstand merken (Texte sind je Sprache unterschiedlich lang)
+      // Bezug: letzter Abschnitt, dessen Oberkante schon oberhalb der Fensterkante liegt
+      const abschnitt = [...document.querySelectorAll("main section[id]")]
+        .filter(sec => sec.offsetTop <= window.scrollY + 1).pop() || document.getElementById("profil");
+      sessionStorage.setItem("portfolio-scroll", JSON.stringify({
+        id: abschnitt.id, delta: window.scrollY - abschnitt.offsetTop }));
+    } catch (_) {}
+  });
+});
 
 // [TODO: ...] im Text sichtbar rot markieren
 function markiereTodos(text){
@@ -890,16 +1139,16 @@ function absatzHtml(text){
 }
 
 // ---- Kopf / Hero ----
-document.title = CONTENT.name + " — Portfolio";
-document.getElementById("navName").textContent = CONTENT.name;
-document.getElementById("heroName").textContent = CONTENT.name;
-document.getElementById("heroRolle").textContent = CONTENT.titel + "  ·  " + CONTENT.untertitel;
-document.getElementById("heroText").innerHTML = absatzHtml(CONTENT.ueberMich);
+document.title = INHALT.name + " — " + T.seitenTitel;
+document.getElementById("navName").textContent = INHALT.name;
+document.getElementById("heroName").textContent = INHALT.name;
+document.getElementById("heroRolle").textContent = INHALT.titel + "  ·  " + INHALT.untertitel;
+document.getElementById("heroText").innerHTML = absatzHtml(INHALT.ueberMich);
 // Bild im Kopf: nur einbinden, wenn im CONTENT eine Datei steht.
 // Laedt die Datei nicht (Pfad falsch oder Datei fehlt), greift onerror
 // und ersetzt das Bild durch einen neutralen Platzhalter.
 (function heroBildAufbauen(){
-  const cfg = CONTENT.heroBild || {};
+  const cfg = INHALT.heroBild || {};
   const rahmen = document.getElementById("heroBildRahmen");
   const unterschrift = document.getElementById("heroBildUnterschrift");
   const pfad = cfg.datei || "Bilder/Portrait.jpg";
@@ -914,7 +1163,7 @@ document.getElementById("heroText").innerHTML = absatzHtml(CONTENT.ueberMich);
     platzhalter();
   } else {
     const bild = new Image();
-    bild.alt = cfg.alt || CONTENT.name;
+    bild.alt = cfg.alt || INHALT.name;
     bild.onerror = platzhalter;
     bild.src = pfad;
     // Ausschnitt aus CONTENT anwenden (Zoom um den Fokuspunkt)
@@ -926,24 +1175,24 @@ document.getElementById("heroText").innerHTML = absatzHtml(CONTENT.ueberMich);
     rahmen.appendChild(bild);
   }
 
-  unterschrift.textContent = cfg.bildunterschrift || CONTENT.titel;
+  unterschrift.textContent = cfg.bildunterschrift || INHALT.titel;
 })();
 
-document.getElementById("sfName").textContent = CONTENT.name;
+document.getElementById("sfName").textContent = INHALT.name;
 document.getElementById("sfDatum").textContent =
-  new Date().toLocaleDateString("de-DE", {year:"numeric", month:"2-digit"});
+  new Date().toLocaleDateString(DATUMSFORMAT, {year:"numeric", month:"2-digit"});
 document.getElementById("footerZeile").textContent =
-   new Date().getFullYear() + " " + CONTENT.name;
+   new Date().getFullYear() + " " + INHALT.name;
 
 // ---- Kacheln ----
-document.getElementById("kacheln").innerHTML = CONTENT.kacheln.map(k => `
+document.getElementById("kacheln").innerHTML = INHALT.kacheln.map(k => `
   <div class="kachel">
     <h3>${k.titel}</h3>
     <p>${markiereTodos(k.text)}</p>
   </div>`).join("");
 
 // ---- Werdegang ----
-document.getElementById("werdegangListe").innerHTML = CONTENT.werdegang.map(w => `
+document.getElementById("werdegangListe").innerHTML = INHALT.werdegang.map(w => `
   <div class="wg-item">
     <div class="wg-zeit">${w.zeitraum}</div>
     <div>
@@ -954,7 +1203,7 @@ document.getElementById("werdegangListe").innerHTML = CONTENT.werdegang.map(w =>
   </div>`).join("");
 
 // ---- Projekte ----
-const projekte = CONTENT.projekte.filter(p => p.sichtbar !== false);
+const projekte = INHALT.projekte.filter(p => p.sichtbar !== false);
 
 // Projektnummer wird beim Rendern vergeben: laufend ueber die sichtbaren
 // Projekte, in der Reihenfolge des CONTENT-Arrays. Umsortieren oder
@@ -966,7 +1215,7 @@ const hinweisHtml = p => p.hinweis ? `<span class="pc-hinweis">${p.hinweis}</spa
 document.getElementById("projekteGrid").innerHTML = projekte.map((p, i) => `
   <button class="projekt-card" type="button" onclick="oeffneProjekt(${i})" aria-haspopup="dialog">
     <div class="pc-bild">
-      <div class="platzhalter">Bild folgt</div>
+      <div class="platzhalter">${T.bildFolgt}</div>
       ${p.bilder && p.bilder.length ? `<img src="${p.bilder[0]}" alt="${p.titel}" loading="lazy"
         onload="this.previousElementSibling && (this.previousElementSibling.style.display='none')"
         onerror="this.remove()">` : ""}
@@ -975,7 +1224,7 @@ document.getElementById("projekteGrid").innerHTML = projekte.map((p, i) => `
       <div class="pc-kopf"><span class="pc-nr">${projektNr(i)}</span>${hinweisHtml(p)}</div>
       <h3>${p.titel}</h3>
       <p>${markiereTodos(p.kurz)}</p>
-      <span class="pc-mehr">Details öffnen →</span>
+      <span class="pc-mehr">${T.detailsOeffnen}</span>
     </div>
   </button>`).join("");
 
@@ -998,7 +1247,7 @@ document.getElementById("druckProjekte").innerHTML = projekte.map((p, i) => {
 }).join("");
 
 // ---- Kompetenzen ----
-document.getElementById("kompGrid").innerHTML = CONTENT.kompetenzen.map(b => `
+document.getElementById("kompGrid").innerHTML = INHALT.kompetenzen.map(b => `
   <div class="komp-block">
     <h3>${b.bereich}</h3>
     <table>${b.eintraege.map(e => `
@@ -1007,20 +1256,20 @@ document.getElementById("kompGrid").innerHTML = CONTENT.kompetenzen.map(b => `
   </div>`).join("");
 
 // ---- Kontakt ----
-document.getElementById("kontaktText").innerHTML = markiereTodos(CONTENT.kontakt.text);
+document.getElementById("kontaktText").innerHTML = markiereTodos(INHALT.kontakt.text);
 const emailEl = document.getElementById("kontaktEmail");
-if (CONTENT.kontakt.email.includes("[TODO")) {
-  emailEl.innerHTML = markiereTodos(CONTENT.kontakt.email);
+if (INHALT.kontakt.email.includes("[TODO")) {
+  emailEl.innerHTML = markiereTodos(INHALT.kontakt.email);
 } else {
-  emailEl.innerHTML = `<a href="mailto:${CONTENT.kontakt.email}">${CONTENT.kontakt.email}</a>`;
+  emailEl.innerHTML = `<a href="mailto:${INHALT.kontakt.email}">${INHALT.kontakt.email}</a>`;
 }
-document.getElementById("kontaktLinks").innerHTML = (CONTENT.kontakt.links || [])
+document.getElementById("kontaktLinks").innerHTML = (INHALT.kontakt.links || [])
   .map(l => `<a href="${l.url}" target="_blank" rel="noopener">${l.label}</a>`).join("");
 
 // ---- Drucken / Als PDF speichern ----
 document.getElementById("druckFusszeile").textContent =
-  "Online-Version: " + (CONTENT.kontakt.webseite || location.host) +
-  "  ·  Stand " + new Date().toLocaleDateString("de-DE", { month: "2-digit", year: "numeric" });
+  T.onlineVersion + ": " + (INHALT.kontakt.webseite || location.host) +
+  "  ·  " + T.stand + " " + new Date().toLocaleDateString(DATUMSFORMAT, { month: "2-digit", year: "numeric" });
 
 // Druckbilder laden; Promise ist erfüllt, wenn alle geladen sind
 // (oder fehlgeschlagen, oder nach max. 8 s, damit der Druck nie hängt)
@@ -1038,7 +1287,7 @@ function ladeDruckBilder(){
 
 // Dateiname des PDFs kommt vom Seitentitel, daher kurz umbenennen
 const normalerTitel = document.title;
-const pdfTitel = CONTENT.name.replace(/\s+/g, "_") + "_Portfolio";
+const pdfTitel = INHALT.name.replace(/\s+/g, "_") + "_Portfolio" + (sprache === "de" ? "" : "_" + sprache.toUpperCase());
 window.addEventListener("beforeprint", () => { document.title = pdfTitel; ladeDruckBilder(); });
 window.addEventListener("afterprint",  () => { document.title = normalerTitel; });
 
@@ -1046,7 +1295,7 @@ window.addEventListener("afterprint",  () => { document.title = normalerTitel; }
 const druckKnopf = document.getElementById("druckKnopf");
 druckKnopf.addEventListener("click", async () => {
   const text = druckKnopf.textContent;
-  druckKnopf.textContent = "Wird vorbereitet …";
+  druckKnopf.textContent = T.wirdVorbereitet;
   druckKnopf.disabled = true;
   await ladeDruckBilder();
   druckKnopf.textContent = text;
@@ -1061,7 +1310,7 @@ const hauptnav  = document.getElementById("hauptnav");
 function setzeMenu(offen){
   hauptnav.classList.toggle("offen", offen);
   navToggle.setAttribute("aria-expanded", offen ? "true" : "false");
-  navToggle.setAttribute("aria-label", offen ? "Menü schließen" : "Menü öffnen");
+  navToggle.setAttribute("aria-label", offen ? T.menuSchliessen : T.menuOeffnen);
 }
 navToggle.addEventListener("click", () => setzeMenu(!hauptnav.classList.contains("offen")));
 // Nach Klick auf einen Menüpunkt wieder schließen
@@ -1126,7 +1375,7 @@ function oeffneProjekt(i){
   const p = projekte[i];
   galBilder = p.bilder || [];
   galIndex = 0;
-  modalNr.textContent = projektNr(i) + " — Projektblatt";
+  modalNr.textContent = projektNr(i) + " — " + T.projektblatt;
   modalBody.innerHTML = `
     <div class="galerie" id="galerie"></div>
     ${p.hinweis ? `<div class="modal-hinweis">${hinweisHtml(p)}</div>` : ""}
@@ -1151,11 +1400,11 @@ function zeigeGalerieBild(){
   g.innerHTML = `
     <div class="platzhalter">Bild nicht gefunden: ${src}</div>
     <img src="${src}" alt="" style="position:relative" draggable="false"
-      tabindex="0" role="button" aria-label="Bild im Vollbild öffnen"
+      tabindex="0" role="button" aria-label="${T.vollbildOeffnen}"
       onload="this.previousElementSibling.style.display='none'">
     ${galBilder.length > 1 ? `
-      <button class="gal-btn prev" type="button" aria-label="Vorheriges Bild" onclick="galWechsel(-1)">‹</button>
-      <button class="gal-btn next" type="button" aria-label="Nächstes Bild" onclick="galWechsel(1)">›</button>
+      <button class="gal-btn prev" type="button" aria-label="${T.bildVorher}" onclick="galWechsel(-1)">‹</button>
+      <button class="gal-btn next" type="button" aria-label="${T.bildNaechstes}" onclick="galWechsel(1)">›</button>
       <span class="gal-zaehler">${galIndex+1} / ${galBilder.length}</span>` : ""}`;
 }
 function galWechsel(richtung){
@@ -1441,6 +1690,16 @@ document.addEventListener("keydown", e => {
   // Enter auf dem fokussierten Galeriebild öffnet das Vollbild
   if (e.key === "Enter" && e.target.matches && e.target.matches("#galerie img")) oeffneLightbox();
 });
+
+// Nach einem Sprachwechsel an dieselbe Stelle der Seite zurückspringen
+try {
+  const gemerkt = JSON.parse(sessionStorage.getItem("portfolio-scroll") || "null");
+  if (gemerkt){
+    sessionStorage.removeItem("portfolio-scroll");
+    const abschnitt = document.getElementById(gemerkt.id);
+    if (abschnitt) window.scrollTo({ top: abschnitt.offsetTop + gemerkt.delta, behavior: "instant" });
+  }
+} catch (_) {}
 </script>
 </body>
 </html>
